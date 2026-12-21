@@ -327,7 +327,23 @@
     document.getElementById("studentClass").value=student.klass;
     document.getElementById("pendaftaran").scrollIntoView({behavior:"smooth"});
   });
-  function saveScore(score){
+  function saveScore(score) {
+  if (!GOOGLE_SCRIPT_URL || !student.name) return;
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: new URLSearchParams({
+      name: student.name,
+      kelas: student.klass,
+      markah: score,
+      jumlahSoalan: questions.length
+    }).toString()
+  }).catch(err => console.warn("Markah tidak dapat dihantar:", err));
+}
     if(!GOOGLE_SCRIPT_URL||!student.name)return;
     fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
       body:new URLSearchParams({action:"score",name:student.name,klass:student.klass,score:`${score}/10`}).toString()
